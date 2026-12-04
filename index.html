@@ -2292,7 +2292,7 @@ async function sendMail(){
   const report=buildReport(id,c);
   const fd=new FormData();
   fd.append('_subject', `[ECORAY Service] ${ticket.error||ticket.type} · S/N ${ticket.sn||'-'} · ${c.Company} (${id})`);
-  fd.append('_template','box'); fd.append('_captcha','false');
+  fd.append('_template','box'); fd.append('_captcha','false'); fd.append('_url', location.href.split('#')[0]);
   fd.append('name', c.Name); fd.append('email', c.Email);
   fd.append('Ticket', id); fd.append('Hospital / Company', c.Company); fd.append('Phone', c.Phone||'-');
   fd.append('Report', report);

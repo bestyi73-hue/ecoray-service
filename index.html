@@ -394,7 +394,7 @@ footer{text-align:center;font-size:12px;color:var(--ink-2);padding:0 20px 30px}
     </div>
   </section>
 </main>
-<footer>© ECORAY Co., Ltd. · Service Support Portal · build 2026-12-04 16:30</footer>
+<footer>© ECORAY Co., Ltd. · Service Support Portal · build 2026-12-04 16:45</footer>
 
 <button class="logout-fab" id="logoutFab" onclick="openModal('logout')">⎋ Log Out</button>
 
@@ -2166,6 +2166,10 @@ function bot(text, chips, delay=500){setTimeout(()=>addMsg(text,'bot',chips),del
 /* ======== MAIL SETTINGS — change the receiving address here ======== */
 const MAIL = {
   to: 'tech1@ecoray.kr',
+  // ▶ Google Apps Script relay (recommended — sends attachments reliably). Paste the Web app URL (…/exec) here.
+  //   Leave empty to fall back to FormSubmit.
+  appsScriptUrl: 'https://script.google.com/macros/s/AKfycbzkBjTzLj3z3pcVNf85SrmzBNCf0k3NQwChVuo7sdhVVmhZlET7V5Do0dhPqSivQXrA/exec',
+  token: 'ecoray-service-2026',   // must match TOKEN in ECORAY_Mail_AppsScript.gs
   // FormSubmit (formsubmit.co): free, no server needed. The FIRST submission sends an
   // activation e-mail to the address above — click "Activate Form" once in that mailbox.
   endpoint: 'https://formsubmit.co/ajax/tech1@ecoray.kr',      // used when there are no attachments (gives a real success/fail answer)
@@ -2176,9 +2180,13 @@ const MAIL = {
 const FLOW = {
   hw:[ {k:'sn_ok', q:null},   /* S/N confirmation (built dynamically) */
        {k:'detail', q:'Please describe the situation briefly — when it occurs, how often, and what you have already tried.', chips:['Nothing to add']} ],
-  sw:[ {k:'model', q:'Which system or software is affected?'},
+  sw:[ {k:'sw_kind', q:'Which software is the issue about?', chips:['Generator / console software','DR software (image acquisition / detector)'], notFor:'dr'},
+       {k:'model', q:'Which system or software is affected? (name shown on the screen or label)'},
        {k:'ver', q:'Which software version is installed? (Help › About)'},
        {k:'issue', q:'Please describe the problem.', chips:['Image not received','DICOM / PACS sending','Licence / activation','Crash or freeze']} ],
+  swdr:[ {k:'model', q:'Which DR software and detector are you using? (e.g. acquisition software name, detector model)'},
+       {k:'ver', q:'Which software version is installed? (Help › About)'},
+       {k:'issue', q:'What is the problem?', chips:['Detector not connected','Image not received / not displayed','Calibration','DICOM / PACS sending','Licence / activation','Crash or freeze']} ],
   gi:[ {k:'topic', q:'What is your inquiry about?', chips:['Spare parts','Training','Documents / certificates','Quotation','Other']},
        {k:'issue', q:'Please give us the details.'} ],
 };
@@ -2190,11 +2198,16 @@ function startChat(){
   if(sel.type.id==='hw'){ ticket.sn=sel.sn; ticket.error=sel.err.name+(sel.err.code?' ('+sel.err.code.replace(/\n/g,' ')+')':'');
     if(sel.meas){ ticket.self_check=sel.meas.summary; ticket.likely_cause=sel.meas.likely; } }
   addMsg(`Hello, this is ECORAY Service.\nYou selected ${sel.prod.name} · ${sel.type.name}.${sel.type.id==='hw'?'\nError: '+ticket.error+(sel.meas?'\nSelf-check: '+sel.meas.summary:''):''}`,'bot');
+  if(sel.type.id==='sw' && sel.prod.id!=='dr'){ const d=document.createElement('div'); d.className='chips';
+    d.innerHTML='<button class="chip drlink">↪ DR software issue? Go to DR System › Software Issue</button>'; d.onclick=e=>{ if(e.target.closest('.drlink')){ d.remove(); goDrSoftware(); } };
+    $('log').appendChild(d); }
   if(sel.type.id==='hw' && sel.meas) addMsg('Self-check results:\n'+sel.meas.detail.join('\n')+'\n\nMost likely cause: '+sel.meas.likely,'me');
   ask();
 }
+function flowKey(){ return sel.type.id==='sw' && sel.prod.id==='dr' ? 'swdr' : sel.type.id; }
 function ask(){
-  const f=FLOW[sel.type.id][step];
+  let f=FLOW[flowKey()][step];
+  while(f && f.notFor && f.notFor===sel.prod.id){ step++; f=FLOW[flowKey()][step]; }
   if(f && f.k==='sn_ok'){ bot(SNQ(), ['Yes, correct','No, change it']); return; }
   if(f){ bot(f.q, f.chips); return; }
   step=99; showSendCard();
@@ -2205,7 +2218,8 @@ function send(preset){
   if(t==='Open Service Documents'){ libCat=sel.prod.id; preserveCat=true; openLib('service'); return; }
   if(t==='Start a new inquiry'){ sel={prod:null,type:null}; chatStarted=false; go('home'); return; }
   if(step>=99){ (ticket.notes=ticket.notes?ticket.notes+'\n'+t:t); if(!sendCardShown) showSendCard(); else bot('Added to your request. Press “Send to ECORAY Service” when ready.',null,300); return; }
-  const f=FLOW[sel.type.id][step];
+  const f=FLOW[flowKey()][step];
+  if(f.k==='sw_kind' && /^DR/i.test(t)){ goDrSoftware(); return; }
   if(f.k==='sn_ok'){
     if(snEdit){ sel.sn=t.toUpperCase().replace(/\s+/g,''); ticket.sn=sel.sn; snEdit=false; $('crumbType').textContent=sel.type.name+' · S/N '+sel.sn+' · '+sel.err.name; bot(SNQ(), ['Yes, correct','No, change it']); return; }
     if(/^no/i.test(t)){ snEdit=true; bot('Please type the correct serial number (S/N) from the generator rating label.',null); return; }
@@ -2214,6 +2228,11 @@ function send(preset){
   ticket[f.k]=t; step++; ask();
 }
 
+function goDrSoftware(){
+  sel.prod=PRODUCTS.find(p=>p.id==='dr'); sel.type=TYPES.find(t=>t.id==='sw');
+  toast('Moved to DR System › Software Issue'); startChat(); go('chat',false); refreshCrumbs();
+}
+function refreshCrumbs(){ $('crumbProd2').textContent=sel.prod.name; $('crumbProd').textContent=sel.prod.name; $('crumbType').textContent=sel.type.name; $('chatTag').textContent=sel.prod.name+' · '+sel.type.name; }
 /* ---- final step: attachments + contact + send ---- */
 function showSendCard(){
   sendCardShown=true;
@@ -2316,11 +2335,22 @@ async function sendMail(){
     return; }
   btn.disabled=true; btn.textContent='Sending…';
   try{
+    if(MAIL.appsScriptUrl){
+      const files=[]; for(const f of parts){ files.push({name:f.name, type:f.type, data:await b64(f)}); }
+      // also attach the (resized) photos individually so engineers can zoom in
+      for(const a of ATT.filter(a=>a.url)) files.push({name:a.name, type:'image/jpeg', data:await b64(a.blob)});
+      const subj=`[ECORAY Service] ${ticket.error||ticket.type} · S/N ${ticket.sn||'-'} · ${c.Company} (${id})`;
+      const r=await fetch(MAIL.appsScriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({token:MAIL.token, subject:subj, report, replyTo:c.Email, files})});
+      let j={}; try{ j=await r.json(); }catch(e){ throw new Error('relay did not answer'); }
+      if(!j.ok) throw new Error(j.error||'relay error');
+    } else {
     if([...fd.values()].some(v=>v instanceof Blob)){ await postWithFiles(fd); }
     else {
       const r=await fetch(MAIL.endpoint,{method:'POST',body:fd,headers:{'Accept':'application/json'}});
       let j={}; try{ j=await r.json(); }catch(e){}
       if(!r.ok || j.success===false || j.success==='false') throw new Error(j.message||('HTTP '+r.status));
+    }
     }
     $('sendCard').remove();
     addMsg(`✅ Sent to ECORAY Service.\nTicket no. ${id}\n\nOur engineers will review your results and reply to ${c.Email}.`,'bot',['Start a new inquiry']);
@@ -2416,6 +2446,7 @@ async function makePdf(id, contact, report){
   g2foot(P); pages.push(await canvasJpeg(P.c));
   return new File([pdfFromJpegs(pages)], `${id}_ECORAY_Service_Report.pdf`, {type:'application/pdf'});
 }
+function b64(blob){ return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(String(fr.result).split(',')[1]); fr.onerror=rej; fr.readAsDataURL(blob); }); }
 let _warned=false;
 function confirm_once(){ if(_warned) return true; _warned=true; $('scErr').textContent='Tip: photos of the S/N label and the error screen help our engineers a lot. Press Send again to continue without them.'; return false; }
 function copyReport(){ const t=window.__lastReport||''; try{ navigator.clipboard.writeText(t).then(()=>toast('Report copied'),()=>toast('Copy failed')); }catch(e){ toast('Copy failed'); } }

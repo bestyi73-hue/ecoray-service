@@ -2168,7 +2168,8 @@ const MAIL = {
   to: 'tech1@ecoray.kr',
   // FormSubmit (formsubmit.co): free, no server needed. The FIRST submission sends an
   // activation e-mail to the address above — click "Activate Form" once in that mailbox.
-  endpoint: 'https://formsubmit.co/ajax/tech1@ecoray.kr',
+  endpoint: 'https://formsubmit.co/ajax/tech1@ecoray.kr',      // used when there are no attachments (gives a real success/fail answer)
+  formEndpoint: 'https://formsubmit.co/tech1@ecoray.kr',      // classic form post — needed for file attachments
   maxTotalMB: 9.5
 };
 
@@ -2307,9 +2308,12 @@ async function sendMail(){
     return; }
   btn.disabled=true; btn.textContent='Sending…';
   try{
-    const r=await fetch(MAIL.endpoint,{method:'POST',body:fd,headers:{'Accept':'application/json'}});
-    let j={}; try{ j=await r.json(); }catch(e){}
-    if(!r.ok || j.success===false || j.success==='false') throw new Error(j.message||('HTTP '+r.status));
+    if(ATT.length){ await postWithFiles(fd); }
+    else {
+      const r=await fetch(MAIL.endpoint,{method:'POST',body:fd,headers:{'Accept':'application/json'}});
+      let j={}; try{ j=await r.json(); }catch(e){}
+      if(!r.ok || j.success===false || j.success==='false') throw new Error(j.message||('HTTP '+r.status));
+    }
     $('sendCard').remove();
     addMsg(`✅ Sent to ECORAY Service.\nTicket no. ${id}\n\nOur engineers will review your results and reply to ${c.Email}.`,'bot',['Start a new inquiry']);
     step=100; buzz();
@@ -2319,6 +2323,27 @@ async function sendMail(){
   }
 }
 function mailtoHref(){ return 'mailto:'+MAIL.to+'?subject='+encodeURIComponent(window.__lastSubject||'ECORAY Service Request')+'&body='+encodeURIComponent((window.__lastReport||'').slice(0,1800)); }
+/* FormSubmit only e-mails attachments from a real multipart <form> post (its AJAX endpoint drops files).
+   Build a hidden form, put the (resized) files into real file inputs, and post it into a hidden iframe. */
+function postWithFiles(fd){
+  return new Promise((resolve,reject)=>{
+    const name='fs_'+Date.now();
+    const ifr=document.createElement('iframe'); ifr.name=name; ifr.style.display='none'; document.body.appendChild(ifr);
+    const f=document.createElement('form'); f.action=MAIL.formEndpoint; f.method='POST'; f.enctype='multipart/form-data'; f.target=name; f.style.display='none';
+    let n=0;
+    for(const [k,v] of fd.entries()){
+      if(v instanceof Blob){
+        const inp=document.createElement('input'); inp.type='file'; inp.name = n++ ? 'attachment'+n : 'attachment';
+        const dt=new DataTransfer(); dt.items.add(new File([v], v.name||('file'+n+'.jpg'), {type:v.type||'application/octet-stream'})); inp.files=dt.files; f.appendChild(inp);
+      } else { const inp=document.createElement('textarea'); inp.name=k; inp.value=v; f.appendChild(inp); }
+    }
+    document.body.appendChild(f);
+    let done=false; const fin=ok=>{ if(done) return; done=true; setTimeout(()=>{ f.remove(); ifr.remove(); },2000); ok?resolve():reject(new Error('timeout')); };
+    ifr.addEventListener('load',()=>fin(true));
+    setTimeout(()=>fin(false),45000);
+    f.submit();
+  });
+}
 let _warned=false;
 function confirm_once(){ if(_warned) return true; _warned=true; $('scErr').textContent='Tip: photos of the S/N label and the error screen help our engineers a lot. Press Send again to continue without them.'; return false; }
 function copyReport(){ const t=window.__lastReport||''; try{ navigator.clipboard.writeText(t).then(()=>toast('Report copied'),()=>toast('Copy failed')); }catch(e){ toast('Copy failed'); } }

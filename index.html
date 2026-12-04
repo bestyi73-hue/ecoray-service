@@ -394,7 +394,7 @@ footer{text-align:center;font-size:12px;color:var(--ink-2);padding:0 20px 30px}
     </div>
   </section>
 </main>
-<footer>© ECORAY Co., Ltd. · Service Support Portal</footer>
+<footer>© ECORAY Co., Ltd. · Service Support Portal · build 2026-12-04 16:30</footer>
 
 <button class="logout-fab" id="logoutFab" onclick="openModal('logout')">⎋ Log Out</button>
 
@@ -2297,7 +2297,15 @@ async function sendMail(){
   fd.append('name', c.Name); fd.append('email', c.Email);
   fd.append('Ticket', id); fd.append('Hospital / Company', c.Company); fd.append('Phone', c.Phone||'-');
   fd.append('Report', report);
-  ATT.forEach((a,i)=>fd.append('attachment'+(i?i+1:''), a.blob, a.name));
+  // One PDF = report + all photos (most reliable with FormSubmit); non-image files are added as-is
+  const parts=[];
+  { const b0=$('scSend'); b0.disabled=true; b0.textContent='Preparing PDF report…'; }
+  try{ parts.push(await makePdf(id, c, report)); }catch(e){ console.warn(e); }
+  { const b0=$('scSend'); b0.disabled=false; b0.textContent='Send to ECORAY Service'; }
+  ATT.filter(a=>!a.url).forEach(a=>parts.push(new File([a.blob], a.name, {type:a.blob.type||'application/octet-stream'})));
+  if(!parts.length) ATT.forEach(a=>parts.push(new File([a.blob], a.name, {type:a.blob.type||'image/jpeg'})));
+  parts.forEach((f,i)=>fd.append('attachment'+(i?i+1:''), f, f.name));
+  fd.append('Attachments', parts.map(f=>f.name).join(', ')||'none');
   const btn=$('scSend');
   window.__lastReport=report; window.__lastSubject=`[ECORAY Service] ${ticket.error||ticket.type} · S/N ${ticket.sn||'-'} · ${c.Company} (${id})`;
   const env = !/^https?:$/.test(location.protocol) ? 'file' : (window.claude || /claude|anthropic/i.test(location.hostname)) ? 'preview' : 'web';
@@ -2308,7 +2316,7 @@ async function sendMail(){
     return; }
   btn.disabled=true; btn.textContent='Sending…';
   try{
-    if(ATT.length){ await postWithFiles(fd); }
+    if([...fd.values()].some(v=>v instanceof Blob)){ await postWithFiles(fd); }
     else {
       const r=await fetch(MAIL.endpoint,{method:'POST',body:fd,headers:{'Accept':'application/json'}});
       let j={}; try{ j=await r.json(); }catch(e){}
@@ -2343,6 +2351,70 @@ function postWithFiles(fd){
     setTimeout(()=>fin(false),45000);
     f.submit();
   });
+}
+/* ---- PDF report: pages are drawn on a canvas (any language/font works) and stored as JPEG pages ---- */
+const PW=1240, PH=1754, M=80;   // A4 @150 dpi
+function pdfFromJpegs(pages){ // pages: [{bytes:Uint8Array,w,h}]
+  const enc=new TextEncoder(), chunks=[], offs=[]; let len=0;
+  const put=x=>{ const u=typeof x==='string'?enc.encode(x):x; chunks.push(u); len+=u.length; };
+  const obj=(n,body,stream)=>{ offs[n]=len; put(`${n} 0 obj\n${body}\n`); if(stream){ put('stream\n'); put(stream); put('\nendstream\n'); } put('endobj\n'); };
+  put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const n=pages.length, kids=pages.map((_,i)=>`${3+i*3} 0 R`).join(' ');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>'); obj(2,`<< /Type /Pages /Kids [${kids}] /Count ${n} >>`);
+  pages.forEach((p,i)=>{ const pg=3+i*3, im=pg+1, ct=pg+2, W=595.28, H=841.89;
+    obj(pg,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /I${i} ${im} 0 R >> >> /Contents ${ct} 0 R >>`);
+    obj(im,`<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.bytes.length} >>`, p.bytes);
+    const cs=`q ${W} 0 0 ${H} 0 0 cm /I${i} Do Q`; obj(ct,`<< /Length ${cs.length} >>`, enc.encode(cs)); });
+  const xref=len, total=3+n*3; let x=`xref\n0 ${total}\n0000000000 65535 f \n`;
+  for(let k=1;k<total;k++) x+=String(offs[k]).padStart(10,'0')+' 00000 n \n';
+  put(x+`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(chunks,{type:'application/pdf'});
+}
+function newPage(){ const c=document.createElement('canvas'); c.width=PW; c.height=PH; const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,PW,PH); g.textBaseline='top'; return {c,g}; }
+function canvasJpeg(c){ return new Promise(r=>c.toBlob(b=>b.arrayBuffer().then(ab=>r({bytes:new Uint8Array(ab),w:c.width,h:c.height})),'image/jpeg',0.85)); }
+const FONT='"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif';
+function wrap(g,text,maxW){ const out=[]; String(text).split('\n').forEach(par=>{ let line=''; for(const w of par.split(/(\s+)/)){ const t=line+w; if(g.measureText(t).width>maxW && line.trim()){ out.push(line.trimEnd()); line=w.trimStart(); } else line=t; } out.push(line); }); return out; }
+async function makePdf(id, contact, report){
+  const pages=[]; let P=newPage(), y=M;
+  const head=(pg)=>{ const g=pg.g; g.fillStyle='#BCC831'; g.fillRect(0,0,PW,14); g.fillStyle='#7E8714'; g.font=`bold 40px ${FONT}`; g.fillText('ECO',M,44); const w=g.measureText('ECO').width; g.fillStyle='#8C8D8D'; g.fillText('RAY',M+w,44);
+    g.fillStyle='#555'; g.font=`22px ${FONT}`; g.textAlign='right'; g.fillText(`Service Request ${id}`,PW-M,56); g.textAlign='left'; g.fillStyle='#ddd'; g.fillRect(M,104,PW-2*M,2); return 130; };
+  const flush=async()=>{ g2foot(P); pages.push(await canvasJpeg(P.c)); P=newPage(); y=head(P); };
+  const g2foot=pg=>{ pg.g.fillStyle='#999'; pg.g.font=`18px ${FONT}`; pg.g.fillText(`ECORAY Co., Ltd. · ${id} · page ${pages.length+1}`, M, PH-60); };
+  const need=async h=>{ if(y+h>PH-100) await flush(); };
+  const text=async(t,{size=24,bold=false,color='#222',gap=8,indent=0}={})=>{ const g=P.g; g.font=`${bold?'bold ':''}${size}px ${FONT}`; for(const ln of wrap(g,t,PW-2*M-indent)){ await need(size*1.45); P.g.font=`${bold?'bold ':''}${size}px ${FONT}`; P.g.fillStyle=color; P.g.fillText(ln,M+indent,y); y+=size*1.45; } y+=gap; };
+  y=head(P);
+  await text('Service Request Report',{size:38,bold:true,gap:18});
+  const kv=[['Ticket',id],['Date',new Date().toLocaleString()],['Product',ticket.product],['Inquiry',ticket.type]];
+  if(ticket.sn) kv.push(['Serial No.',ticket.sn+(ticket.sn_confirmed?'  (confirmed by customer)':'')]);
+  if(ticket.error) kv.push(['Error',ticket.error]);
+  kv.push(['Hospital / Company',contact.Company],['Name',contact.Name],['E-mail',contact.Email],['Phone',contact.Phone||'-']);
+  for(const [k,v] of kv){ await need(40); P.g.font=`bold 22px ${FONT}`; P.g.fillStyle='#666'; P.g.fillText(k,M,y); P.g.font=`24px ${FONT}`; P.g.fillStyle='#111'; P.g.fillText(String(v),M+300,y-1); y+=40; }
+  y+=16;
+  if(sel.meas){
+    await text('Self-check results',{size:30,bold:true,gap:6}); await text(sel.meas.summary,{size:22,color:'#555',gap:10});
+    for(const ln of sel.meas.detail){ const bad=/ABNORMAL/.test(ln); await text((bad?'✗  ':'✓  ')+ln,{size:22,color:bad?'#B42318':'#1F6F3D',gap:2}); }
+    y+=12; await need(120); P.g.fillStyle='#FEF2F2'; const boxY=y; const lines=wrap(P.g,'Most likely cause: '+sel.meas.likely,PW-2*M-40);
+    P.g.font=`bold 24px ${FONT}`; const lh=lines.length*36+30; P.g.fillRect(M,boxY,PW-2*M,lh); P.g.fillStyle='#DC2626'; P.g.fillRect(M,boxY,8,lh);
+    P.g.fillStyle='#7F1D1D'; lines.forEach((l,i)=>P.g.fillText(l,M+28,boxY+16+i*36)); y=boxY+lh+24;
+  }
+  const extra=Object.entries(ticket).filter(([k])=>!['product','type','sn','sn_confirmed','error','self_check','likely_cause','notes'].includes(k));
+  if(extra.length||ticket.notes){ await text('Customer answers / notes',{size:30,bold:true,gap:6});
+    for(const [k,v] of extra) await text(`${k}: ${v}`,{size:22,gap:2}); if(ticket.notes) await text(ticket.notes,{size:22}); y+=10; }
+  const imgs=ATT.filter(a=>a.url), files=ATT.filter(a=>!a.url);
+  await text(`Attachments: ${imgs.length} photo(s)${files.length?', '+files.map(f=>f.name).join(', '):''}`,{size:22,color:'#555'});
+  // photos: 2 per page
+  if(imgs.length){
+    const ims=await Promise.all(imgs.map(a=>new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src=a.url; })));
+    await flush(); const boxH=(PH-y-160)/2;
+    for(let i=0;i<ims.length;i++){
+      if(i && i%2===0) await flush();
+      const im=ims[i]; const top=y+(i%2)*(boxH+30);
+      P.g.font=`bold 22px ${FONT}`; P.g.fillStyle='#333'; P.g.fillText(`Photo ${i+1} · ${imgs[i].name}`,M,top);
+      if(im){ const k=Math.min((PW-2*M)/im.width,(boxH-40)/im.height); const w=im.width*k,h=im.height*k; P.g.drawImage(im,M+(PW-2*M-w)/2,top+36,w,h); P.g.strokeStyle='#ddd'; P.g.strokeRect(M+(PW-2*M-w)/2,top+36,w,h); }
+    }
+  }
+  g2foot(P); pages.push(await canvasJpeg(P.c));
+  return new File([pdfFromJpegs(pages)], `${id}_ECORAY_Service_Report.pdf`, {type:'application/pdf'});
 }
 let _warned=false;
 function confirm_once(){ if(_warned) return true; _warned=true; $('scErr').textContent='Tip: photos of the S/N label and the error screen help our engineers a lot. Press Send again to continue without them.'; return false; }

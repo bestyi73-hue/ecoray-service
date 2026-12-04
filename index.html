@@ -446,7 +446,7 @@ footer{text-align:center;font-size:12px;color:var(--ink-2);padding:0 20px 30px}
     </div>
   </section>
 </main>
-<footer>© ECORAY Co., Ltd. · Service Support Portal · build 2026-12-04 17:10</footer>
+<footer>© ECORAY Co., Ltd. · Service Support Portal · build 2026-12-04 17:15</footer>
 
 <button class="logout-fab" id="logoutFab" onclick="openModal('logout')">⎋ Log Out</button>
 
@@ -2995,6 +2995,7 @@ function go(v,fromHash){
   cur=v;
   if(!fromHash && location.hash.slice(1)!==v){ try{ location.hash=v; }catch(e){} }
   ['home','type','serial','swsel','error','pmodel','perr','guide','chat'].forEach(x=>$('v-'+x).hidden = x!==v);
+  if(v==='serial' && sel.prod) setSerialHelp();
   if(sel.prod){ $('swCrumb').textContent=(sel.from||sel.prod).name; $('crumbProd3').textContent=sel.prod.name; $('crumbProd').textContent=$('ledeProd').textContent=$('crumbProd2').textContent=sel.prod.name; }
   if(sel.type){ $('crumbType').textContent=sel.type.name+(sel.type.id==='hw'&&sel.sn?' · S/N '+sel.sn+(sel.err?' · '+sel.err.name:''):''); $('chatTag').textContent=sel.prod.name+' · '+sel.type.name; }
   window.scrollTo({top:0});

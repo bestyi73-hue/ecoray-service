@@ -50,10 +50,10 @@
   function showLogin(message) {
     var el = gate(
       "<h1>ECORAY Service</h1>" +
-      "<p>회사에서 제공한 아이디(이메일)와 비밀번호로 로그인하세요. 계정이 없으면 담당자에게 문의해 주세요.</p>" +
+      "<p>회사에서 제공한 아이디와 비밀번호로 로그인하세요. 계정이 없으면 담당자에게 문의해 주세요.</p>" +
       '<form id="ecoray-login-form">' +
-      '<label for="ecoray-email">아이디 (이메일)</label>' +
-      '<input id="ecoray-email" type="email" autocomplete="username" required>' +
+      '<label for="ecoray-email">아이디</label>' +
+      '<input id="ecoray-email" type="text" autocomplete="username" placeholder="예: user" required>' +
       '<label for="ecoray-password">비밀번호</label>' +
       '<input id="ecoray-password" type="password" autocomplete="current-password" required>' +
       '<button type="submit" id="ecoray-login-btn">로그인</button>' +
@@ -66,8 +66,11 @@
       var msg = el.querySelector("#ecoray-login-msg");
       btn.disabled = true;
       msg.textContent = "";
+      var loginId = el.querySelector("#ecoray-email").value.trim().toLowerCase();
+      // 회사 발급 아이디(user, tech1 등)는 내부적으로 @ecoray.kr 계정으로 연결합니다.
+      var loginEmail = loginId.indexOf("@") === -1 ? loginId + "@ecoray.kr" : loginId;
       supabase.auth.signInWithPassword({
-        email: el.querySelector("#ecoray-email").value.trim(),
+        email: loginEmail,
         password: el.querySelector("#ecoray-password").value
       }).then(function (res) {
         if (res.error) {

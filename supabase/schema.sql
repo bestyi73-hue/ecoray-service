@@ -115,6 +115,12 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
+-- Data API 접근 권한 (실제 행 접근은 아래 RLS 정책이 제한합니다)
+grant usage on schema public to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.materials to authenticated;
+grant select, insert, update, delete on public.access_requests to authenticated;
+
 -- ----------------------------------------------------------------------- RLS
 alter table public.profiles enable row level security;
 alter table public.materials enable row level security;

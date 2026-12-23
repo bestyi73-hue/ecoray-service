@@ -456,7 +456,7 @@ footer{text-align:center;font-size:12px;color:var(--ink-2);padding:0 20px 30px}
     </div>
   </section>
 </main>
-<footer>© ECORAY Co., Ltd. · Service Support Portal · build 2026-12-23 19:00</footer>
+<footer>© ECORAY Co., Ltd. · Service Support Portal · build 2026-12-23 19:20</footer>
 
 <button class="logout-fab" id="logoutFab" onclick="openModal('logout')">⎋ Log Out</button>
 
@@ -2947,12 +2947,7 @@ const TYPES = [
 /* Sample entries — replace name / model / version / url with your real files */
 const LIBRARY = {
   manual: [
-    {cat:'gr', name:'General Radiography System — User Manual', model:'GR series', type:'PDF', ver:'Rev. —', url:'#'},
-    {cat:'gr', name:'Generator Installation Manual', model:'GR series', type:'PDF', ver:'Rev. —', url:'#'},
-    {cat:'px', name:'Portable X-ray — User Manual', model:'Portable series', type:'PDF', ver:'Rev. —', url:'#'},
-    {cat:'px', name:'Battery & Charging Guide', model:'Portable series', type:'PDF', ver:'Rev. —', url:'#'},
-    {cat:'dr', name:'DR System — User Manual', model:'DR series', type:'PDF', ver:'Rev. —', url:'#'},
-    {cat:'dr', name:'Detector Quick Start Guide', model:'DR series', type:'PDF', ver:'Rev. —', url:'#'},
+    {cat:'all', name:'ECORAY Manuals — shared folder (all products)', model:'User, installation & service manuals', type:'FOLDER', ver:'ECORAY NAS', url:'https://gofile.me/85fsE/KoBz7psrW', label:'Open folder'},
   ],
   service: [
     {cat:'gr', name:'Service Manual — General Radiography', model:'GR series', type:'PDF', ver:'Rev. —', url:'#'},
@@ -3553,7 +3548,7 @@ function renderLib(){
   const items=LIBRARY[libKind].filter(f=>(libCat==='all'||f.cat===libCat||f.cat==='all') && (f.name+' '+f.model).toLowerCase().includes(q));
   $('libList').innerHTML = items.length ? items.map(f=>`<div class="file"><span class="ftype">${f.type}</span>
      <div><b>${esc(f.name)}</b><small>${esc(f.model)} · ${esc(f.ver)}</small></div>
-     <a class="dl" href="${f.url}" ${f.url==='#'?'onclick="toast(\'Link not set yet — add the file URL in LIBRARY\');return false"':'target="_blank" rel="noopener"'}>Download</a></div>`).join('')
+     <a class="dl" href="${f.url}" ${f.url==='#'?'onclick="toast(\'Link not set yet — add the file URL in LIBRARY\');return false"':'target="_blank" rel="noopener"'}>${f.label||'Download'}</a></div>`).join('')
     : '<div class="empty">No documents found.</div>';
 }
 function openNotice(){
@@ -3722,7 +3717,7 @@ const ES = {
 /* library / notice / settings */
 "User and installation manuals by product category":"Manuales de usuario e instalación por categoría de producto","Service manuals, bulletins and troubleshooting guides":"Manuales de servicio, boletines y guías de diagnóstico",
 "Firmware, console software and service tools":"Firmware, software de consola y herramientas de servicio","Search by model or document name":"Buscar por modelo o nombre de documento",
-"All":"Todos","Download":"Descargar","No documents found.":"No se encontraron documentos.","Link not set yet — add the file URL in LIBRARY":"Enlace aún no configurado",
+"All":"Todos","Download":"Descargar","Open folder":"Abrir carpeta","ECORAY Manuals — shared folder (all products)":"Manuales ECORAY — carpeta compartida (todos los productos)","User, installation & service manuals":"Manuales de usuario, instalación y servicio","No documents found.":"No se encontraron documentos.","Link not set yet — add the file URL in LIBRARY":"Enlace aún no configurado",
 "General Radiography System — User Manual":"Sistema de radiografía general — Manual de usuario","Generator Installation Manual":"Manual de instalación del generador",
 "Portable X-ray — User Manual":"Rayos X portátil — Manual de usuario","Battery & Charging Guide":"Guía de batería y carga","DR System — User Manual":"Sistema DR — Manual de usuario",
 "Detector Quick Start Guide":"Guía rápida del detector","Service Manual — General Radiography":"Manual de servicio — Radiografía general","Error Code List & Troubleshooting":"Lista de códigos de error y diagnóstico",

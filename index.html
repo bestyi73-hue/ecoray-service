@@ -289,6 +289,11 @@ select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);backgroun
 .lb .lbx{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:22px}
 .lb .lbn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:26px}
 .lb .lbp{left:10px}.lb .lbnx{right:10px}
+.hdr-r{display:flex;align-items:center;gap:10px}
+.langsw{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;height:34px}
+.langbtn{padding:0 10px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.langbtn+.langbtn{border-left:1px solid var(--line)}
+.langbtn.on{background:var(--accent);color:var(--on-accent)}
 footer{text-align:center;font-size:12px;color:var(--ink-2);padding:0 20px 30px}
 @media (max-width:600px){.err-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ecard{min-height:84px;padding:12px}.seg{font-size:12px}main{padding:24px 16px 80px}h1{font-size:22px}.msg{max-width:88%}.chat{height:calc(100vh - 170px)}.themes{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -297,7 +302,8 @@ footer{text-align:center;font-size:12px;color:var(--ink-2);padding:0 20px 30px}
 
 <header>
   <a class="brand" href="#" onclick="go('home');return false" aria-label="ECORAY home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="27 104 298 58" role="img" aria-label="ECORAY"><path fill="#BCC831" d="M 160.265625 115.484375 C 164 116.1875 166.976562 118.835938 167.84375 122.234375 C 169.65625 129.324219 169.65625 135.925781 167.84375 143.015625 C 166.976562 146.414062 164 149.066406 160.265625 149.765625 C 156.121094 150.542969 152.261719 150.542969 148.121094 149.765625 C 144.382812 149.066406 141.410156 146.414062 140.542969 143.015625 C 138.734375 135.925781 138.730469 129.324219 140.542969 122.234375 C 141.410156 118.835938 144.382812 116.1875 148.121094 115.484375 C 152.261719 114.707031 156.121094 114.707031 160.265625 115.484375 M 176.492188 120.335938 C 174.828125 113.828125 169.152344 108.753906 162.035156 107.417969 C 156.6875 106.410156 151.703125 106.410156 146.347656 107.417969 C 139.234375 108.753906 133.558594 113.828125 131.894531 120.335938 C 129.839844 128.375 129.839844 136.875 131.894531 144.914062 C 133.558594 151.421875 139.234375 156.492188 146.347656 157.832031 C 152.972656 159.078125 159.867188 158.722656 166.289062 156.800781 C 170.753906 155.464844 174.226562 152.199219 175.578125 148.054688 C 178.511719 139.0625 178.828125 129.476562 176.492188 120.335938 "/><path class="g" fill="#AAABAB" d="M 264.972656 106.691406 L 261.589844 106.6875 C 254.570312 106.6875 248.378906 110.882812 246.53125 116.886719 L 233.699219 158.5625 L 239.449219 158.5625 C 241.683594 158.5625 243.65625 157.21875 244.25 155.292969 L 255.398438 119.074219 C 255.816406 117.722656 256.824219 116.574219 258.164062 115.824219 C 258.464844 116.828125 269.90625 155.257812 269.90625 155.257812 C 270.484375 157.203125 272.464844 158.5625 274.71875 158.5625 L 280.410156 158.5625 Z M 264.972656 106.691406 "/><path fill="#BCC831" d="M 98.277344 115.835938 L 119.171875 115.835938 C 121.886719 115.835938 124.09375 113.792969 124.09375 111.277344 L 124.09375 107.414062 L 98.277344 107.414062 C 91.265625 107.414062 85.207031 112.011719 83.878906 118.351562 C 81.828125 128.089844 81.828125 137.164062 83.878906 146.90625 C 85.207031 153.242188 91.265625 157.84375 98.277344 157.84375 L 124.09375 157.84375 L 124.09375 153.976562 C 124.09375 151.464844 121.886719 149.421875 119.171875 149.421875 L 98.277344 149.421875 C 95.609375 149.421875 93.308594 147.683594 92.804688 145.292969 C 90.984375 136.652344 90.984375 128.601562 92.804688 119.960938 C 93.308594 117.570312 95.609375 115.835938 98.277344 115.835938 "/><path fill="#BCC831" d="M 42.589844 115.878906 L 69.644531 115.878906 C 72.371094 115.878906 74.589844 113.824219 74.589844 111.296875 L 74.589844 107.410156 L 42.589844 107.410156 C 35.886719 107.410156 30.636719 112.464844 30.636719 118.914062 L 30.636719 146.617188 C 30.636719 153.066406 35.886719 158.121094 42.589844 158.121094 L 74.589844 158.121094 L 74.589844 154.234375 C 74.589844 151.710938 72.371094 149.65625 69.644531 149.65625 L 42.589844 149.65625 C 40.746094 149.65625 39.246094 148.292969 39.246094 146.617188 L 39.246094 137 L 68.136719 137 C 69.449219 137 70.6875 136.527344 71.621094 135.667969 C 72.5625 134.804688 73.085938 133.648438 73.085938 132.417969 L 73.085938 128.535156 L 39.246094 128.535156 L 39.246094 118.914062 C 39.246094 117.242188 40.746094 115.878906 42.589844 115.878906 "/><path class="g" fill="#AAABAB" d="M 211.480469 138.226562 C 211.253906 137.960938 211.207031 137.609375 211.351562 137.296875 C 211.472656 137.027344 211.777344 136.742188 212.257812 136.742188 L 212.46875 136.742188 C 221.175781 136.742188 228.257812 130 228.257812 121.714844 C 228.257812 113.429688 221.175781 106.6875 212.46875 106.6875 L 187.851562 106.6875 L 187.851562 158.5625 L 191.808594 158.5625 C 194.378906 158.5625 196.472656 156.566406 196.472656 154.113281 L 196.472656 114.917969 L 212.46875 114.917969 C 216.421875 114.917969 219.636719 117.96875 219.636719 121.714844 C 219.636719 125.460938 216.421875 128.507812 212.46875 128.507812 L 212.257812 128.507812 C 208.398438 128.507812 205.027344 130.601562 203.46875 133.96875 C 201.988281 137.160156 202.480469 140.6875 204.785156 143.402344 L 214.941406 155.40625 C 216.640625 157.414062 219.164062 158.5625 221.867188 158.5625 L 228.644531 158.550781 Z M 211.480469 138.226562 "/><path class="g" fill="#AAABAB" d="M 283.585938 106.6875 L 277.988281 106.6875 C 277.988281 106.6875 296.132812 132.542969 296.285156 132.757812 L 296.285156 158.5625 L 305.171875 158.5625 L 305.171875 130.316406 L 291.304688 110.558594 C 289.605469 108.132812 286.722656 106.6875 283.585938 106.6875 M 316.34375 106.6875 C 313.210938 106.6875 310.328125 108.132812 308.625 110.558594 L 303.550781 117.789062 C 301.71875 120.402344 301.878906 123.628906 303.992188 126.640625 C 303.992188 126.644531 304.453125 127.3125 304.453125 127.3125 L 305.988281 129.40625 L 306.3125 128.902344 L 321.945312 106.6875 Z M 316.34375 106.6875 "/></svg></a>
-  <button class="menu-btn" onclick="side(true)" aria-label="Open menu"><span class="bars"><i></i><i></i><i></i></span>Menu</button>
+  <div class="hdr-r"><div class="langsw" role="group" aria-label="Language"><button class="langbtn" data-l="en" onclick="setLang('en')">EN</button><button class="langbtn" data-l="es" onclick="setLang('es')">ES</button></div>
+  <button class="menu-btn" onclick="side(true)" aria-label="Open menu"><span class="bars"><i></i><i></i><i></i></span>Menu</button></div>
 </header>
 
 <div class="scrim" id="scrim" onclick="side(false)"></div>
@@ -412,6 +418,7 @@ footer{text-align:center;font-size:12px;color:var(--ink-2);padding:0 20px 30px}
     <div class="backbar"><button class="backbtn" onclick="back()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Back</button><div class="crumbs"><span id="gCrumb"></span></div></div>
     <div class="g-head"><h1 id="gTitle"></h1><span class="seg" id="gCode"></span></div>
     <p class="lede" style="margin:4px 0 0" id="gLede"></p>
+    <p class="lede" id="guideLangNote" hidden style="margin:6px 0 0;font-size:13px">The technical guide below is in English.</p>
     <div class="gtabs" role="tablist">
       <button class="gtab on" data-t="guide" role="tab">Troubleshooting Guide</button>
       <button class="gtab" data-t="meas" role="tab">Enter Measurements<span class="cnt" id="mCnt">0</span></button>
@@ -449,7 +456,7 @@ footer{text-align:center;font-size:12px;color:var(--ink-2);padding:0 20px 30px}
     </div>
   </section>
 </main>
-<footer>© ECORAY Co., Ltd. · Service Support Portal · build 2026-12-23 17:10</footer>
+<footer>© ECORAY Co., Ltd. · Service Support Portal · build 2026-12-23 17:40</footer>
 
 <button class="logout-fab" id="logoutFab" onclick="openModal('logout')">⎋ Log Out</button>
 
@@ -482,7 +489,7 @@ footer{text-align:center;font-size:12px;color:var(--ink-2);padding:0 20px 30px}
       <div class="set"><div class="t"><b>Always show sidebar</b><small>Opens the menu when the page loads</small></div><label class="sw"><input type="checkbox" id="s-side"><span></span></label></div>
       <div class="set"><div class="t"><b>Quick-reply suggestions</b><small>Show suggested answers in the chat</small></div><label class="sw"><input type="checkbox" id="s-chips"><span></span></label></div>
       <div class="set"><div class="t"><b>Mobile haptic feedback</b><small>0 = off · Android only</small></div><input type="range" id="s-haptic" min="0" max="3" step="1" style="width:110px"><b id="hapticVal" style="width:14px">0</b></div>
-      <div class="set"><div class="t"><b>Language</b><small>Interface language</small></div><select id="s-lang"><option value="en">English</option></select></div>
+      <div class="set"><div class="t"><b>Language</b><small>Interface language</small></div><select id="s-lang"><option value="en">English</option><option value="es">Español</option></select></div>
       <div style="padding-top:14px"><b style="font-size:14px">Theme</b><div class="themes" id="themes"></div></div>
     </div>
     <div class="sheet-f"><button class="btn" onclick="closeModal('settings')">Cancel</button><button class="btn primary" onclick="saveSettings()">Save</button></div>
@@ -3012,8 +3019,8 @@ function addMsg(text, who, chips){
   const d=document.createElement('div'); d.className='msg '+who; d.innerHTML=esc(text)+`<time>${now()}</time>`;
   $('log').appendChild(d);
   if(chips && S.chips){const c=document.createElement('div'); c.className='chips';
-    c.innerHTML=chips.map(x=>`<button class="chip">${esc(x)}</button>`).join('');
-    c.onclick=e=>{const b=e.target.closest('.chip'); if(!b) return; c.remove(); send(b.textContent)};
+    c.innerHTML=chips.map(x=>`<button class="chip" data-v="${esc(x)}">${esc(x)}</button>`).join('');
+    c.onclick=e=>{const b=e.target.closest('.chip'); if(!b) return; c.remove(); send(b.dataset.v||b.textContent)};
     $('log').appendChild(c);}
   $('log').scrollTop=$('log').scrollHeight;
 }
@@ -3412,7 +3419,7 @@ function openGuide(){
   const first=$('guideBody').querySelector('.section-title'); if(first && (/Error Code|Guide/i.test(first.textContent) || sel.prod.id==='px')) first.remove();
   $('guideBody').querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
   $('guideBody').querySelectorAll('a[href="#fcr"]').forEach(a=>{a.removeAttribute('download');a.addEventListener('click',e=>{e.preventDefault();toast('FCR form: available in the hosted portal, or request it from ECORAY Service');});});
-  buildChecks(); gTab('guide'); go('guide');
+  if(typeof trGuide==='function') trGuide(); buildChecks(); gTab('guide'); go('guide');
 }
 function gTab(t){ document.querySelectorAll('.gtab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   $('gp-guide').hidden=t!=='guide'; $('gp-meas').hidden=t!=='meas'; $('toMeas').style.display=t==='meas'?'none':'';
@@ -3545,9 +3552,259 @@ function saveSettings(){
 }
 // Cancel restores theme preview
 document.querySelectorAll('#m-settings .btn:not(.primary), #m-settings .close').forEach(b=>b.addEventListener('click',()=>apply()));
-function apply(){ document.documentElement.dataset.theme=S.theme; $('logoutFab').classList.toggle('on',S.logout); }
+function apply(){ LANG=S.lang==='es'?'es':'en'; applyLang(); document.documentElement.dataset.theme=S.theme; $('logoutFab').classList.toggle('on',S.logout); }
 function buzz(){ if(S.haptic>0 && navigator.vibrate){ try{navigator.vibrate(S.haptic*12)}catch(e){} } }
 let tt; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2200); }
+
+/* ======== LANGUAGE (English / Español) ========
+   English is the source text. Spanish is applied by translating text nodes and
+   attributes of the page (the troubleshooting guide body stays in English).      */
+const ES = {
+/* header / menu / footer */
+"Menu":"Menú","Open menu":"Abrir menú","Close menu":"Cerrar menú","Close":"Cerrar","ECORAY home":"Inicio ECORAY","Home":"Inicio",
+"Resources":"Recursos","Manuals":"Manuales","User & installation manuals":"Manuales de usuario e instalación",
+"Service Documents":"Documentos de servicio","Service manuals, bulletins, error codes":"Manuales de servicio, boletines, códigos de error",
+"Software Downloads":"Descargas de software","Firmware, console & tools":"Firmware, consola y herramientas",
+"Account":"Cuenta","Notice":"Avisos","My Account":"Mi cuenta","UI Settings":"Configuración","Log Out":"Cerrar sesión","⎋ Log Out":"⎋ Cerrar sesión",
+"Log out?":"¿Cerrar sesión?","Are you sure you want to leave?":"¿Seguro que desea salir?","Yes":"Sí","No":"No",
+"Back":"Atrás","Products":"Productos","Previous":"Anterior","Next":"Siguiente","Photo":"Foto",
+/* products / types */
+"Select Product Category":"Seleccione la categoría de producto","Choose the type of ECORAY system you need support for.":"Elija el tipo de sistema ECORAY para el que necesita soporte.",
+"General Radiography X-ray":"Rayos X de radiografía general","Stationary radiographic rooms, generators, tables and stands.":"Salas radiográficas fijas, generadores, mesas y soportes.",
+"Portable X-ray":"Rayos X portátil","Handheld and mobile X-ray units for bedside and field use.":"Equipos de rayos X portátiles y móviles para uso a pie de cama y en campo.",
+"DR System":"Sistema DR","Digital radiography detectors, acquisition workstation and retrofit kits.":"Detectores de radiografía digital, estación de adquisición y kits de actualización.",
+"Continue →":"Continuar →","Select Inquiry Type":"Seleccione el tipo de consulta","Tell us what kind of help you need for":"Indíquenos qué tipo de ayuda necesita para",
+"Hardware Issue":"Problema de hardware","Error codes, exposure faults, mechanical or power problems.":"Códigos de error, fallos de exposición, problemas mecánicos o de alimentación.",
+"Software Issue":"Problema de software","Console software, image processing, DICOM/PACS, licences.":"Software de consola, procesamiento de imagen, DICOM/PACS, licencias.",
+"General Inquiry":"Consulta general","Spare parts, training, documents, quotations and others.":"Repuestos, formación, documentos, cotizaciones y otros.",
+/* software select */
+"Which software has the problem?":"¿Qué software tiene el problema?","DR software issues are handled under":"Los problemas de software DR se gestionan en",
+"DR System › Software Issue":"Sistema DR › Problema de software","Generator / Console Software":"Software de generador / consola",
+"Operator console, generator firmware, exposure parameters, service tool.":"Consola del operador, firmware del generador, parámetros de exposición, herramienta de servicio.",
+"DR Software":"Software DR","Image acquisition software, detector connection, calibration, DICOM / PACS.":"Software de adquisición de imagen, conexión del detector, calibración, DICOM / PACS.",
+"Go to DR System › Software Issue →":"Ir a Sistema DR › Problema de software →","Moved to DR System › Software Issue":"Cambiado a Sistema DR › Problema de software",
+/* serial */
+"Enter Hardware Serial":"Introduzca el número de serie","Serial Number (S/N)":"Número de serie (S/N)","Submit":"Enviar",
+"Enter the serial number (S/N) of your equipment.":"Introduzca el número de serie (S/N) de su equipo.",
+"Where can I find the serial number?":"¿Dónde encuentro el número de serie?","← Back to inquiry type":"← Volver al tipo de consulta",
+"Please enter the serial number.":"Introduzca el número de serie.",
+"Example: HF-525 Plus generator rating label":"Ejemplo: etiqueta de características del generador HF-525 Plus",
+"Example: Portable X-ray name plate (ULTRA 9020BT) — S/N: EP3B-2302007":"Ejemplo: placa de identificación del equipo portátil (ULTRA 9020BT) — S/N: EP3B-2302007",
+"Example: DR detector label (VIVIX-S 3643VW) — SN: VEABBX072":"Ejemplo: etiqueta del detector DR (VIVIX-S 3643VW) — SN: VEABBX072",
+"Generator rating label with the Serial No. field highlighted in red":"Etiqueta del generador con el campo Serial No. resaltado en rojo",
+"Portable X-ray name plate with the S/N highlighted in red":"Placa del equipo portátil con el S/N resaltado en rojo",
+"DR detector label with the SN highlighted in red":"Etiqueta del detector DR con el SN resaltado en rojo",
+/* error select */
+"Select the Error":"Seleccione el error","Choose the error message shown on the console display. If you don't see it, pick a symptom below.":"Elija el mensaje de error que aparece en la pantalla de la consola. Si no lo ve, elija un síntoma más abajo.",
+"Error codes on display":"Códigos de error en pantalla","Other problems":"Otros problemas",
+"Rotor Error":"Error de rotor","CHA Error":"Error CHA","FILA Error":"Error FILA","232 Error":"Error 232","Error Ready":"Error Ready","Error SEC":"Error SEC","Error AEC":"Error AEC",
+"PRO I Error":"Error PRO I","PRO O Error":"Error PRO O","PRO P Error":"Error PRO P","PRO F Error":"Error PRO F","Door Error":"Error de puerta","Temp Error":"Error de temperatura",
+"No display code":"Sin código en pantalla",
+"Not able to turn it on":"No se puede encender","The system does not power up.":"El sistema no arranca.",
+"Mechanical Error":"Error mecánico","Tube stand, table, collimator, brakes, movement or noise.":"Soporte del tubo, mesa, colimador, frenos, movimiento o ruido.",
+"Arm, stand, wheels, collimator, buttons or housing damage.":"Brazo, soporte, ruedas, colimador, botones o daños en la carcasa.",
+"Other":"Otro","Something not listed here.":"Algo que no aparece aquí.",
+"Choose the problem you see with the DR system.":"Elija el problema que observa en el sistema DR.","DR system problems":"Problemas del sistema DR",
+"Detector not connected / not recognized":"Detector no conectado / no reconocido","Detector status shows disconnected, no Wi-Fi / tether link, not ready.":"El detector aparece desconectado, sin enlace Wi-Fi / cable, no listo.",
+"No image acquired":"No se adquiere imagen","Exposure done but no image arrives, or image transfer fails / times out.":"Se realiza la exposición pero no llega la imagen, o la transferencia falla / expira.",
+"Image quality problem":"Problema de calidad de imagen","Lines, ghosting, dead pixels, noise, uneven brightness — calibration may be needed.":"Líneas, imagen fantasma, píxeles muertos, ruido, brillo irregular — puede requerir calibración.",
+"Battery / charging / power":"Batería / carga / alimentación","Detector does not power on, battery drains fast, charger not working.":"El detector no enciende, la batería se agota rápido, el cargador no funciona.",
+"Physical damage":"Daño físico","Dropped, cracked housing, liquid ingress, damaged cable or connector.":"Caída, carcasa agrietada, entrada de líquido, cable o conector dañado.",
+/* portable model / errors */
+"Select your model":"Seleccione su modelo","The model name is printed on the rating label next to the serial number.":"El nombre del modelo está impreso en la etiqueta junto al número de serie.",
+"Model":"Modelo","Error":"Error","Select the Error or Symptom":"Seleccione el error o síntoma",
+"Choose the error shown on the unit, or the symptom / service procedure you need.":"Elija el error que muestra el equipo, o el síntoma / procedimiento de servicio que necesita.",
+"Battery Check (No power / short operating time)":"Revisión de batería (sin energía / poca autonomía)","Err 3 / Err 4":"Err 3 / Err 4","Laser Position Setting":"Ajuste de la posición del láser",
+"Disassembly & Assembly Guide":"Guía de desmontaje y montaje","Error 2 OVP (Over Voltage Protection)":"Error 2 OVP (protección de sobretensión)",
+"Main Board Fuse Replacement (30A → 40A)":"Sustitución del fusible de la placa principal (30A → 40A)","Distance (SID) Sensor Replacement":"Sustitución del sensor de distancia (SID)",
+"ERROR 201 (Power board & IGBT check)":"ERROR 201 (revisión de placa de potencia e IGBT)","Power-On Failure Checklist":"Lista de comprobación: no enciende",
+"Error 2 / 3 / 7 (Feedback & inverter checks)":"Error 2 / 3 / 7 (revisión de realimentación e inversor)","Error 4 / Error 6 (Monojack & VR5 pre-heat)":"Error 4 / Error 6 (Monojack y precalentamiento VR5)",
+"Error 5 (PFC board VR2 adjustment)":"Error 5 (ajuste VR2 de la placa PFC)","Error 10 / Error 11 (Thermistor & harness)":"Error 10 / Error 11 (termistor y cableado)",
+"Collimator Lamp Malfunction":"Fallo de la lámpara del colimador","Power turns OFF during X-ray exposure":"Se apaga durante la exposición de rayos X",
+"Basic Disassembly & Assembly (incl. wiring)":"Desmontaje y montaje básico (incl. cableado)","Error 1 (Hand switch released early)":"Error 1 (disparador soltado antes de tiempo)",
+"Error 2 (kV feedback low)":"Error 2 (realimentación de kV baja)","Error 3 (mA feedback low)":"Error 3 (realimentación de mA baja)","Error 4 (Filament feedback low)":"Error 4 (realimentación de filamento baja)",
+"Error 5 (Power board capacity exceeded)":"Error 5 (capacidad de la placa de potencia excedida)","Error 6 (kV / mA higher than set value)":"Error 6 (kV / mA superior al valor ajustado)",
+"Error 7 (No mAs generated / IGBT)":"Error 7 (no se generan mAs / IGBT)","Error 10 (Tank over-temperature)":"Error 10 (sobretemperatura del tanque)","Error 11 (Tank thermistor open)":"Error 11 (termistor del tanque abierto)",
+"Error 7 (No mAs / fuse & IGBT)":"Error 7 (sin mAs / fusible e IGBT)","ERROR 003 (Power quality suspected)":"ERROR 003 (posible calidad de red eléctrica)",
+"Error 2 (kV feedback low — check battery first!)":"Error 2 (realimentación de kV baja — ¡revise primero la batería!)","Error 3 / 4 / 6 (MONOJACK & feedback checks)":"Error 3 / 4 / 6 (revisión de MONOJACK y realimentación)",
+"Error 7 (No mAs / FET check — battery removal required)":"Error 7 (sin mAs / revisión de FET — retirar la batería)","Battery Service (removal / refit / internal fuse)":"Servicio de batería (retirada / montaje / fusible interno)",
+"Error 3 / Error 4 (mA & filament feedback)":"Error 3 / Error 4 (realimentación de mA y filamento)","Error 7 (No mAs / IGBT)":"Error 7 (sin mAs / IGBT)",
+"Error 10 / Error 11 (Tank temperature / thermistor)":"Error 10 / Error 11 (temperatura del tanque / termistor)",
+"First check for all power symptoms":"Primera revisión para todo síntoma de alimentación","Exposure-related error":"Error relacionado con la exposición","Adjustment procedure":"Procedimiento de ajuste",
+"Service procedure":"Procedimiento de servicio","OVP error":"Error OVP","For persistent ERR 3 (kV low)":"Para ERR 3 persistente (kV bajo)","⚠ Battery removal first":"⚠ Retire primero la batería",
+"Critical":"Crítico","IGBT check required regardless of power-board result":"Revisión de IGBT obligatoria sea cual sea el resultado de la placa de potencia","No power":"Sin energía",
+"Check site voltage first":"Revise primero la tensión de red","Monojack → fuse → IGBT → tank sequence":"Secuencia Monojack → fusible → IGBT → tanque","Output / filament feedback":"Realimentación de salida / filamento",
+"PFC adjustment":"Ajuste PFC","⚠ Live adjustment — shock hazard":"⚠ Ajuste en tensión — riesgo de descarga","Thermal / thermistor":"Térmico / termistor","Inspection checklist":"Lista de inspección",
+"Inverter load path":"Ruta de carga del inversor","User error — no part needed in most cases":"Error de usuario — normalmente no requiere piezas","Tank / feedback path":"Tanque / ruta de realimentación",
+"Rare error":"Error poco frecuente","Filament / tube related":"Relacionado con filamento / tubo","Rare — mostly AC-type units":"Poco frecuente — sobre todo equipos de CA","Output over set point":"Salida superior al valor ajustado",
+"Critical — inverter / tank":"Crítico — inversor / tanque","Thermal — usually self-recovering":"Térmico — suele recuperarse solo","Thermistor open":"Termistor abierto","Power-quality suspected":"Posible calidad de red",
+"Battery-first rule":"Regla: batería primero","Feedback path":"Ruta de realimentación","⚠ Battery must be disconnected first":"⚠ Desconecte primero la batería","⚠ Spark hazard":"⚠ Riesgo de chispa",
+/* guide + measurements */
+"Troubleshooting Guide":"Guía de diagnóstico","Enter Measurements":"Introducir mediciones","Enter measurements":"Introducir mediciones",
+"Follow the guide, then enter your measurements to see the most likely cause.":"Siga la guía y después introduzca sus mediciones para ver la causa más probable.",
+"Enter what you measured or observed at each check point. Leave a row empty if you did not check it. Press":"Introduzca lo que midió u observó en cada punto de control. Deje la fila vacía si no lo revisó. Pulse",
+"Enter":"Enter","(or":"(o","Analyze":"Analizar",") to see the expected cause.":") para ver la causa probable.",
+"Numeric values: type the number only (unit is assumed). Tolerance ±10% (±15% for resistance).":"Valores numéricos: escriba solo el número (la unidad se asume). Tolerancia ±10% (±15% en resistencias).",
+"Clear":"Borrar","Analyze ⏎":"Analizar ⏎","Expected:":"Esperado:","Measured":"Medido","Measured:":"Medido:","As expected":"Correcto","Not as expected":"Incorrecto",
+"Normal":"Normal","as expected":"correcto","not as expected":"incorrecto","Abnormal":"Anómalo","Low":"Bajo","High":"Alto","No measurement points for this error.":"No hay puntos de medición para este error.",
+"Analysis result":"Resultado del análisis","MOST LIKELY CAUSE":"CAUSA MÁS PROBABLE","ALSO CHECK":"REVISE TAMBIÉN",
+"Check points are listed in the guide's check order — fix the first abnormal item first, then re-measure.":"Los puntos siguen el orden de la guía: corrija primero el primer elemento anómalo y vuelva a medir.",
+"All entered values are within the expected range.":"Todos los valores introducidos están dentro del rango esperado.",
+"Send results to ECORAY Service →":"Enviar resultados al Servicio ECORAY →","✓ Problem solved":"✓ Problema resuelto","Contact ECORAY Service →":"Contactar con el Servicio ECORAY →",
+"Enter at least one measurement":"Introduzca al menos una medición","Glad the issue is resolved!":"¡Nos alegra que se haya resuelto!",
+"FCR form: available in the hosted portal, or request it from ECORAY Service":"Formulario FCR: disponible en el portal publicado o solicítelo al Servicio ECORAY",
+"Guide could not be loaded.":"No se pudo cargar la guía.",
+"The technical guide below is in English.":"La guía técnica siguiente está en inglés.",
+/* chat */
+"ECORAY Service":"Servicio ECORAY","Online":"En línea","Typically replies within 1 business day":"Suele responder en 1 día laborable",
+"Type your message…":"Escriba su mensaje…","Send":"Enviar","Attach file":"Adjuntar archivo",
+"Hello, this is ECORAY Service.":"Hola, le atiende el Servicio ECORAY.",
+"Before we send this to the ECORAY Service team, please confirm the serial number you entered:":"Antes de enviarlo al equipo de Servicio ECORAY, confirme el número de serie que introdujo:",
+"Is this correct?":"¿Es correcto?","Yes, correct":"Sí, es correcto","No, change it":"No, cambiarlo",
+"Please type the correct serial number (S/N) from the generator rating label.":"Escriba el número de serie (S/N) correcto que figura en la etiqueta del equipo.",
+"Please describe the situation briefly — when it occurs, how often, and what you have already tried.":"Describa brevemente la situación: cuándo ocurre, con qué frecuencia y qué ha probado ya.",
+"Nothing to add":"Nada que añadir","Self-check results:":"Resultados de la autocomprobación:",
+"Which system or software is affected? (name shown on the screen or label)":"¿Qué sistema o software está afectado? (nombre en pantalla o etiqueta)",
+"Which software version is installed? (Help › About)":"¿Qué versión de software está instalada? (Ayuda › Acerca de)",
+"Please describe the problem.":"Describa el problema.","Image not received":"No se recibe la imagen","DICOM / PACS sending":"Envío DICOM / PACS","Licence / activation":"Licencia / activación","Crash or freeze":"Cierre inesperado o bloqueo",
+"Which DR software and detector are you using? (e.g. acquisition software name, detector model)":"¿Qué software DR y qué detector utiliza? (p. ej., nombre del software de adquisición, modelo del detector)",
+"What is the problem?":"¿Cuál es el problema?","Detector not connected":"Detector no conectado","Image not received / not displayed":"Imagen no recibida / no mostrada","Calibration":"Calibración",
+"What is your inquiry about?":"¿Sobre qué es su consulta?","Spare parts":"Repuestos","Training":"Formación","Documents / certificates":"Documentos / certificados","Quotation":"Cotización",
+"Please give us the details.":"Indíquenos los detalles.",
+"Thank you. Please attach the following before sending:":"Gracias. Adjunte lo siguiente antes de enviar:",
+"① Photo of the rating label showing the serial number (S/N)":"① Foto de la etiqueta con el número de serie (S/N)",
+"② Photo of the error on the console display":"② Foto del error en la pantalla de la consola",
+"③ Photos of your measurements (multimeter readings, LEDs) — if available":"③ Fotos de sus mediciones (lecturas del multímetro, LED) — si las tiene",
+"Your self-check results and the error details are already included.":"Los resultados de su autocomprobación y los detalles del error ya están incluidos.",
+"Your self-check results (if any) and the error details are already included.":"Los resultados de su autocomprobación (si los hay) y los detalles del error ya están incluidos.",
+"Thank you. You can attach photos, screenshots or log files, then send your request to the ECORAY Service team.":"Gracias. Puede adjuntar fotos, capturas o archivos de registro y enviar su solicitud al equipo de Servicio ECORAY.",
+"Send to ECORAY Service":"Enviar al Servicio ECORAY","📎 Attach photos / files":"📎 Adjuntar fotos / archivos","No attachments yet":"Aún no hay adjuntos",
+"Images are resized automatically. Max 9.5 MB in total.":"Las imágenes se reducen automáticamente. Máx. 9,5 MB en total.",
+"Hospital / Company *":"Hospital / Empresa *","Your name *":"Su nombre *","E-mail (for our reply) *":"Correo electrónico (para responderle) *","Phone":"Teléfono",
+"Please enter your hospital/company and name.":"Introduzca su hospital/empresa y su nombre.","Please enter a valid e-mail address.":"Introduzca un correo electrónico válido.",
+"Tip: photos of the S/N label and the error screen help our engineers a lot. Press Send again to continue without them.":"Consejo: las fotos de la etiqueta S/N y de la pantalla de error ayudan mucho a nuestros técnicos. Pulse Enviar de nuevo para continuar sin ellas.",
+"Attachments are too large. Please remove some files.":"Los adjuntos son demasiado grandes. Elimine algunos archivos.",
+"Preparing PDF report…":"Preparando informe PDF…","Sending…":"Enviando…",
+"✅ Sent to ECORAY Service.":"✅ Enviado al Servicio ECORAY.","Start a new inquiry":"Iniciar una nueva consulta","Open Service Documents":"Abrir documentos de servicio",
+"Message received. An engineer will reply here.":"Mensaje recibido. Un técnico le responderá aquí.",
+"Added to your request. Press “Send to ECORAY Service” when ready.":"Añadido a su solicitud. Pulse «Enviar al Servicio ECORAY» cuando esté listo.",
+"Copy report":"Copiar informe","Open in e-mail app":"Abrir en la app de correo","Report copied":"Informe copiado","Copy failed":"No se pudo copiar","Too large — remove some files":"Demasiado grande: elimine algunos archivos",
+"E-mail sending is disabled in this Claude preview. It works when the HTML file is hosted on a web server.":"El envío de correo está desactivado en esta vista previa. Funciona cuando el archivo HTML se publica en un servidor web.",
+"E-mail sending needs the page to be opened from a web server (http/https), not as a local file.":"El envío de correo requiere abrir la página desde un servidor web (http/https), no como archivo local.",
+"— then attach your photos and send to":"— después adjunte sus fotos y envíelo a",
+/* library / notice / settings */
+"User and installation manuals by product category":"Manuales de usuario e instalación por categoría de producto","Service manuals, bulletins and troubleshooting guides":"Manuales de servicio, boletines y guías de diagnóstico",
+"Firmware, console software and service tools":"Firmware, software de consola y herramientas de servicio","Search by model or document name":"Buscar por modelo o nombre de documento",
+"All":"Todos","Download":"Descargar","No documents found.":"No se encontraron documentos.","Link not set yet — add the file URL in LIBRARY":"Enlace aún no configurado",
+"General Radiography System — User Manual":"Sistema de radiografía general — Manual de usuario","Generator Installation Manual":"Manual de instalación del generador",
+"Portable X-ray — User Manual":"Rayos X portátil — Manual de usuario","Battery & Charging Guide":"Guía de batería y carga","DR System — User Manual":"Sistema DR — Manual de usuario",
+"Detector Quick Start Guide":"Guía rápida del detector","Service Manual — General Radiography":"Manual de servicio — Radiografía general","Error Code List & Troubleshooting":"Lista de códigos de error y diagnóstico",
+"Service Manual — Portable X-ray":"Manual de servicio — Rayos X portátil","DR Calibration Procedure":"Procedimiento de calibración DR","Service Bulletin Index":"Índice de boletines de servicio",
+"Generator Firmware":"Firmware del generador","Service Tool (PC)":"Herramienta de servicio (PC)","Portable Firmware":"Firmware portátil","Acquisition Console Software":"Software de consola de adquisición",
+"Detector Driver Package":"Paquete de controladores del detector","Remote Support Tool":"Herramienta de soporte remoto","All products":"Todos los productos",
+"Service announcements from ECORAY":"Avisos de servicio de ECORAY","Welcome to the ECORAY Service Portal":"Bienvenido al Portal de Servicio ECORAY",
+"Select your product category to start a support conversation. Please have the model name and serial number ready.":"Seleccione la categoría de producto para iniciar una conversación de soporte. Tenga a mano el modelo y el número de serie.",
+"Year-end support hours":"Horario de soporte de fin de año","Replace this text with your real announcement.":"Sustituya este texto por su aviso real.",
+"Saved on this device":"Guardado en este dispositivo","Always show Log Out":"Mostrar siempre Cerrar sesión","Shows a Log Out button at the bottom left":"Muestra un botón Cerrar sesión abajo a la izquierda",
+"Always show sidebar":"Mostrar siempre el menú lateral","Opens the menu when the page loads":"Abre el menú al cargar la página","Quick-reply suggestions":"Sugerencias de respuesta rápida",
+"Show suggested answers in the chat":"Muestra respuestas sugeridas en el chat","Mobile haptic feedback":"Vibración en el móvil","0 = off · Android only":"0 = desactivado · solo Android",
+"Language":"Idioma","Interface language":"Idioma de la interfaz","Theme":"Tema","Light":"Claro","Dark":"Oscuro","Slate":"Pizarra","Clinic":"Clínica","Graphite":"Grafito","High Contrast":"Alto contraste",
+"Cancel":"Cancelar","Save":"Guardar","Settings saved":"Configuración guardada","Logged out (demo)":"Sesión cerrada (demo)","My Account — connect to your login system":"Mi cuenta — conecte su sistema de acceso",
+"Service Support Portal":"Portal de Servicio Técnico",
+"The serial number is printed on the":"El número de serie está impreso en la","name plate (rating label) of the unit":"placa de identificación (etiqueta) del equipo",
+", next to the model name — shown as":", junto al nombre del modelo — aparece como",", marked in red below.":", marcado en rojo abajo.",
+"label on the back of the detector":"etiqueta de la parte trasera del detector","— shown as":"— aparece como",
+"rating label on the side of the generator":"etiqueta de características en el lateral del generador",". Look for the":". Busque el campo","field (marked in red below).":"(marcado en rojo abajo).",
+"Enter the serial number (S/N) of your General Radiography X-ray equipment.":"Introduzca el número de serie (S/N) de su equipo de rayos X de radiografía general.",
+"Enter the serial number (S/N) of your Portable X-ray equipment.":"Introduzca el número de serie (S/N) de su equipo de rayos X portátil.",
+"Enter the serial number (S/N) of your DR System equipment.":"Introduzca el número de serie (S/N) de su sistema DR."
+};
+const ES_PAT = [
+  [/^Enter the serial number \(S\/N\) of your (.+) equipment\.$/, m=>`Introduzca el número de serie (S/N) de su equipo ${trL(m[1])}.`],
+  [/^You selected (.+)\.$/, m=>`Ha seleccionado ${trL(m[1])}.`],
+  [/^Error: (.+)$/, m=>`Error: ${trL(m[1])}`],
+  [/^Self-check: (\d+)\/(\d+) checked, (\d+) abnormal$/, m=>`Autocomprobación: ${m[1]}/${m[2]} revisados, ${m[3]} anómalos`],
+  [/^(\d+)\/(\d+) points checked$/, m=>`${m[1]}/${m[2]} puntos revisados`],
+  [/^(\d+) normal$/, m=>`${m[1]} ${m[1]==='1'?'normal':'normales'}`], [/^(\d+) abnormal$/, m=>`${m[1]} ${m[1]==='1'?'anómalo':'anómalos'}`],
+  [/^e\.g\. (.+)$/, m=>`p. ej. ${m[1]}`],
+  [/^(\d+) guides?$/, m=>`${m[1]} ${m[1]==='1'?'guía':'guías'}`],
+  [/^(\d+) file\(s\)$/, m=>`${m[1]} archivo(s)`], [/^([\d.]+) MB of ([\d.]+) MB$/, m=>`${m[1].replace('.',',')} MB de ${m[2].replace('.',',')} MB`],
+  [/^Expected: (.+)$/, m=>`Esperado: ${m[1]}`],
+  [/^· Expected: (.+)$/, m=>`· Esperado: ${m[1]}`],
+  [/^(#\S+ .+): (as expected|not as expected) \((normal|ABNORMAL)\)$/, m=>`${m[1]}: ${m[2]==='as expected'?'correcto':'incorrecto'} (${m[3]==='normal'?'normal':'ANÓMALO'})`],
+  [/^(#\S+ .+): (.+) \((normal|ABNORMAL)\)$/, m=>`${m[1]}: ${m[2]} (${m[3]==='normal'?'normal':'ANÓMALO'})`],
+  [/^Most likely cause: (.+)$/, m=>`Causa más probable: ${m[1]}`],
+  [/^Ticket no\. (.+)$/, m=>`Ticket n.º ${m[1]}`],
+  [/^Our engineers will review your results and reply to (.+)\.$/, m=>`Nuestros técnicos revisarán sus resultados y responderán a ${m[1]}.`],
+  [/^Will be sent to ECORAY Service \((.+)\)$/, m=>`Se enviará al Servicio ECORAY (${m[1]})`],
+  [/^(.+) — errors, symptoms & procedures$/, m=>`${trL(m[1])} — errores, síntomas y procedimientos`],
+  [/^Could not send automatically \((.+)\)\.$/, m=>`No se pudo enviar automáticamente (${m[1]}).`],
+  [/^(.+) — Mechanical Error$/, m=>`${m[1]} — Error mecánico`], [/^(.+) — Other$/, m=>`${m[1]} — Otro`],
+  [/^DR — (.+)$/, m=>`DR — ${trL(m[1])}`],
+  [/^(.+?) — (.+)$/, m=> Object.prototype.hasOwnProperty.call(ES,m[2]) ? `${m[1]} — ${ES[m[2]]}` : null],
+];
+let LANG='en';
+function trL(s){ if(LANG!=='es' || !s) return s;
+  if(Object.prototype.hasOwnProperty.call(ES,s)) return ES[s];
+  for(const [re,fn] of ES_PAT){ const m=s.match(re); if(m){ const r=fn(m); if(r!=null) return r; } }
+  // breadcrumbs / tags: "A · B", "A › B"
+  if(/\s[·›]\s/.test(s)) return s.split(/(\s+[·›]\s+)/).map((p,i)=>i%2?p:trL(p)).join('');
+  return s; }
+function trText(t){ if(LANG!=='es') return t; return t.split('\n').map(line=>{ const m=line.match(/^(\s*)([\s\S]*?)(\s*)$/); return m[1]+trL(m[2])+m[3]; }).join('\n'); }
+const I18N_SKIP='#guideBody,script,style,.lbc,#mRows .e b,#mRows .p';
+const I18N_ATTRS=['placeholder','aria-label','alt','title'];
+let i18nBusy=false;
+function i18nNode(n){
+  if(n.nodeType===3){ const p=n.parentElement; if(!p || p.closest(I18N_SKIP)) return;
+    if(n.__en===undefined || n.nodeValue!==n.__set){ n.__en=n.nodeValue; }
+    const v=trText(n.__en); n.__set=v; if(n.nodeValue!==v) n.nodeValue=v; return; }
+  if(n.nodeType!==1 || n.closest(I18N_SKIP)) return;
+  n.__aen=n.__aen||{};
+  for(const a of I18N_ATTRS){ if(!n.hasAttribute(a)) continue; const cur=n.getAttribute(a); if(cur.startsWith('data:')) continue;
+    if(n.__aen[a]===undefined || cur!==(n.__aset||{})[a]) n.__aen[a]=cur;
+    const v=trText(n.__aen[a]); (n.__aset=n.__aset||{})[a]=v; if(cur!==v) n.setAttribute(a,v); }
+  for(const c of n.childNodes) i18nNode(c);
+}
+function applyLang(){ i18nBusy=true; try{ document.documentElement.lang=LANG; i18nNode(document.body); }finally{ i18nBusy=false; }
+  document.querySelectorAll('.langbtn').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG)); const gn=document.getElementById('guideLangNote'); if(gn) gn.hidden=LANG==='en'; trGuide(); }
+new MutationObserver(ms=>{ if(i18nBusy) return; i18nBusy=true; try{ for(const m of ms){
+    if(m.type==='childList') m.addedNodes.forEach(i18nNode);
+    else if(m.type==='characterData') i18nNode(m.target);
+    else if(m.type==='attributes' && I18N_ATTRS.includes(m.attributeName)) i18nNode(m.target);
+  } } finally{ i18nBusy=false; } }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:I18N_ATTRS});
+function setLang(l){ LANG=l==='es'?'es':'en'; S.lang=LANG; store.set('settings',S); applyLang(); }
+
+/* ---- Guide headings (section titles, table headers, FCR titles) — body text stays English ---- */
+const GES_TH = {"#":"#","Component / Test Point":"Componente / Punto de prueba","Expected Value":"Valor esperado","Action if Abnormal":"Acción si es anómalo","Check Point":"Punto de comprobación",
+ "Expected":"Esperado","Component / Check Point":"Componente / Punto de comprobación","Button":"Botón","Function":"Función","LED Indicator":"Indicador LED","Note":"Nota","Bucky Button":"Botón Bucky",
+ "Chamber":"Cámara","Notes":"Notas","Step":"Paso","Expected Result":"Resultado esperado","Expected Value / Result":"Valor / resultado esperado","If Abnormal":"Si es anómalo",
+ "📎 Please complete and return the following FCR forms:":"📎 Complete y devuelva los siguientes formularios FCR:","📎 Please complete and return the following FCR form:":"📎 Complete y devuelva el siguiente formulario FCR:",
+ "📎 ECORAY Engineering Report — AEC and Chamber Selection Guide (QP-304-4)":"📎 Informe técnico ECORAY — Guía de selección de AEC y cámara (QP-304-4)",
+ "Attach the following when escalating to ECORAY HQ:":"Adjunte lo siguiente al escalar el caso a la central de ECORAY:"};
+const GES_DESC = {"Main Capacitor Charging/Discharging Error":"Error de carga/descarga del condensador principal","Filament Heating / Current Error":"Error de calentamiento / corriente del filamento",
+ "RS-232C Communication Error":"Error de comunicación RS-232C","Protection Out From IGBT":"Protección de salida del IGBT","Protection Input From IGBT":"Protección de entrada del IGBT",
+ "Protection From kV/mA IGBT":"Protección del IGBT de kV/mA","Protection From kV Feedback":"Protección por realimentación de kV","Hand Switch / Exposure Switch Error":"Error del disparador / interruptor de exposición",
+ "Ready Signal / Hand Switch Error":"Error de señal Ready / disparador","Anode Rotor Rotation Error":"Error de rotación del rotor del ánodo","Door Interlock Open":"Enclavamiento de puerta abierto",
+ "Generator Will Not Turn On":"El generador no enciende","OP Console":"Consola OP"};
+const GES_RULES = [
+ [/Check Sequence & Measurement Values/,'Secuencia de comprobación y valores de medición'],[/AEC Setup Checklist/,'Lista de comprobación de configuración AEC'],[/Check Sequence/,'Secuencia de comprobación'],
+ [/Troubleshooting Decision Flow/,'Flujo de decisión de diagnóstico'],[/Photo Reference \(from the official repair manual\)/,'Fotos de referencia (del manual de reparación oficial)'],
+ [/Reference Videos/,'Vídeos de referencia'],[/Reference Video/,'Vídeo de referencia'],[/Reference Document/,'Documento de referencia'],[/Photo Reference/,'Fotos de referencia'],
+ [/FCR \(Field Check Report\)( —)? Required Documents?/,'FCR (informe de comprobación en campo) — Documentos requeridos'],[/Important Notes/,'Notas importantes'],
+ [/Error Code:/,'Código de error:'],[/No Power \/ Boot Fail/,'Sin alimentación / fallo de arranque'],[/AEC & Chamber Selection Guide/,'Guía de selección de AEC y cámara'],
+ [/How to Select AEC/,'Cómo seleccionar el AEC'],[/How to Select Chamber/,'Cómo seleccionar la cámara'],
+ [/PRO Series Error Troubleshooting$/,'Diagnóstico de errores de la serie PRO'],[/ERR_PRO-I and ERR_PRO-O/,'ERR_PRO-I y ERR_PRO-O'],[/FND Board, IGBT & Exposure Check Points$/,'Puntos de comprobación de la placa FND, IGBT y exposición'],[/Power-On Check Points$/,'Puntos de comprobación de encendido'],[/MIO Board & Rotor Check Points$/,'Puntos de comprobación de la placa MIO y del rotor'],
+ [/— (.+?) Troubleshooting$/,(m,a)=>'— Diagnóstico de '+a.replace(/^Sin/,'sin')],
+ [/— (.+?) Board(?: & (.+?))? Check Points$/,(m,a,b)=>'— Puntos de comprobación de la placa '+a+(b?' y '+b:'')],
+ [/— (.+) Check Points$/,(m,a)=>'— Puntos de comprobación: '+a],
+ [/— Hand Switch Operation Guide$/,'— Guía de uso del disparador'],[/\(Tube Support Unit\)/,'(unidad de soporte del tubo)'],[/GC-340 Terminal Block/,'Bloque de terminales GC-340']
+];
+function trG(s){ if(LANG!=='es') return s; const t=s.trim(); if(GES_TH[t]) return GES_TH[t];
+  let o=s; for(const [k,v] of Object.entries(GES_DESC)) o=o.replace('— '+k,'— '+v);
+    const pm=o.match(/^(\S+\s)?(.+?) — (.+)$/); if(pm && ES[pm[3]]) o=(pm[1]||'')+pm[2]+' — '+ES[pm[3]];
+  for(const [re,rp] of GES_RULES) o=o.replace(re,rp); return o; }
+function trGuide(){ const gb=document.getElementById('guideBody'); if(!gb) return;
+  gb.querySelectorAll('.section-title, th, .fcr-title').forEach(el=>{ if(el.__gen===undefined) el.__gen=el.textContent; const v=trG(el.__gen); if(el.textContent!==v) el.textContent=v; }); }
 
 apply(); go('home',true); try{ history.replaceState(null,'','#home'); }catch(e){} if(S.side) side(true);
 </script>
